@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { WEB3FORMS_KEY } from "@/lib/web3forms";
+import { sendForm } from "@/lib/web3forms";
 import { content, type Content } from "@/steep/lib/content";
 
 const Options = ({ of }: { of: Content["contact"]["modes"] }) =>
@@ -24,21 +24,12 @@ export function ContactForm({ c }: { c: Content["contact"] }) {
     setSending(true);
     setMessage(c.sending);
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Steep Mall request - ${name}`,
-          from_name: "Steep Mall page",
-          name,
-          phone: data.get("phone"),
-          looking_to: inEnglish(content.en.contact.modes, data.get("mode")),
-          space: inEnglish(content.en.contact.types, data.get("type")),
-          page_language: document.documentElement.lang === "ar" ? "Arabic" : "English",
-        }),
+      await sendForm("Steep Mall form", {
+        name,
+        phone: data.get("phone"),
+        looking_to: inEnglish(content.en.contact.modes, data.get("mode")),
+        space: inEnglish(content.en.contact.types, data.get("type")),
       });
-      if (!(await response.json()).success) throw new Error("Web3Forms refused the request");
       form.reset();
       setMessage(c.done.replace("{name}", () => name));
     } catch {

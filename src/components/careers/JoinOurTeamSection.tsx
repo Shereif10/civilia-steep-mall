@@ -10,6 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Loader2 } from "lucide-react";
 
+import { sendForm } from "@/lib/web3forms";
+
 type SubmitStatus = "idle" | "loading" | "success" | "error";
 
 export function JoinOurTeamSection() {
@@ -83,34 +85,8 @@ export function JoinOurTeamSection() {
     setSubmitStatus("loading");
 
     try {
-      const formData = new FormData();
-
-      formData.append(
-        "access_key",
-        process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
-      );
-
-      formData.append("subject", `New Job Application - ${data.name}`);
-      formData.append("name", data.name);
-      formData.append("email", data.email);
-
-      formData.append("replyto", data.email);
-      formData.append("from_name", data.name);
-
-      formData.append("phone", data.phone);
-      formData.append("jobTitle", data.jobTitle);
-      formData.append("department", data.department);
-
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error(result.message || "Submission failed");
-      }
+      const { jobTitle, ...rest } = data;
+      await sendForm("Careers form", { ...rest, job_title: jobTitle, replyto: data.email });
 
       reset();
       triggerPopup("success");

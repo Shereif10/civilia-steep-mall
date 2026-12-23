@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { WEB3FORMS_KEY } from "@/lib/web3forms";
+import { sendForm } from "@/lib/web3forms";
 
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -88,28 +88,7 @@ export function ContactDetailsSection() {
     setSubmitStatus("loading");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          message: data.message,
-
-          subject: `New Website Message - ${data.name}`,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error("Failed");
-      }
+      await sendForm("Contact form", data);
 
       reset();
       triggerPopup("success");

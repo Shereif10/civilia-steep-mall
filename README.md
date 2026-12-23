@@ -24,7 +24,7 @@ src/
 - Everything it needs is in `src/steep/` (words in `lib/content.ts`, styles in `steep.css`, motion in `lib/experience.js`) and `public/steep/`.
 - It has its own root layout (`src/app/(steep)`), so its styles never mix with the rest of the site (`src/app/(site)`). Links between the two are full page loads.
 - Its navbar and footer use the site's own words from `messages/`.
-- The request form sends through Web3Forms with the same key as the contact page (`src/lib/web3forms.ts`).
+- The three forms (contact, careers, Steep) send through `src/lib/web3forms.ts` to one inbox; the sender name, the subject and the `form` field say which one a message came from.
 
 ## GitHub Pages copy
 
