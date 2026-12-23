@@ -10,7 +10,7 @@ import { QuestionsSection } from "@/components/home/QuestionsSection";
 import { TestimonialSection } from "@/components/home/TestimonialSection";
 import { JourneyCta } from "@/components/home/JourneyCta";
 
-const siteUrl = "https://civilia-developments.com";
+const siteUrl = "https://civiliadevelopments.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -103,7 +103,7 @@ export default async function CareersPage({
           addressCountry: "EG",
         },
         telephone: "+2016727",
-        email: "careers@civilia-developments.com",
+        email: "careers@civiliadevelopments.com",
       },
       {
         "@type": "WebPage",

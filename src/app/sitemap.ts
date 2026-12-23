@@ -3,7 +3,7 @@ import { fetchNewsItems } from "@/lib/api";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://civilia-developments.com";
+const BASE_URL = "https://civiliadevelopments.com";
 
 const staticRoutes: {
   en: string;

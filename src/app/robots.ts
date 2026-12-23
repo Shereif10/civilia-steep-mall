@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://civilia-developments.com/sitemap.xml",
+    sitemap: "https://civiliadevelopments.com/sitemap.xml",
   };
 }

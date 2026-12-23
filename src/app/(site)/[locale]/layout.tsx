@@ -14,7 +14,7 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   preload: false,
 });
 
-const siteUrl = "https://civilia-developments.com";
+const siteUrl = "https://civiliadevelopments.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

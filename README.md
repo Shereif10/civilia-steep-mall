@@ -65,4 +65,4 @@ npm run lint     # ESLint
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_WAGTAIL_API_URL` | Wagtail CMS base URL (e.g. `https://admin.civilia-developments.com/api/v2`) |
+| `NEXT_PUBLIC_WAGTAIL_API_URL` | Wagtail CMS base URL (e.g. `https://seodashboard.respect-solutions.cloud/api/v2`) |

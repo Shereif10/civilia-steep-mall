@@ -16,7 +16,7 @@ import { QuestionsSection } from "@/components/home/QuestionsSection";
 import { ReusableHeroSection } from "@/components/home/ReusableHeroSection";
 import { LegacyProjectsSection } from "@/components/projects/LegacyProjectsSection";
 
-const siteUrl = "https://civilia-developments.com";
+const siteUrl = "https://civiliadevelopments.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

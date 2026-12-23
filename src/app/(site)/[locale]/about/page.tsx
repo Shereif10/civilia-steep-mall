@@ -12,7 +12,7 @@ import { JourneyCta } from "@/components/home/JourneyCta";
 import { ReusableHeroSection } from "@/components/home/ReusableHeroSection";
 import { LegacyProjectsSection } from "@/components/projects/LegacyProjectsSection";
 
-const siteUrl = "https://civilia-developments.com";
+const siteUrl = "https://civiliadevelopments.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -107,7 +107,7 @@ export default async function AboutPage({
           addressCountry: "EG",
         },
         telephone: "+2016727",
-        email: "info@civilia-developments.com",
+        email: "info@civiliadevelopments.com",
         priceRange: "$$$",
         sameAs: [
           "https://www.linkedin.com/company/civiliadevelopments",
