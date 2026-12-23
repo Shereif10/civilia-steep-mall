@@ -26,6 +26,12 @@ src/
 - Its navbar and footer use the site's own words from `messages/`.
 - The request form sends through Web3Forms with the same key as the contact page (`src/lib/web3forms.ts`).
 
+## GitHub Pages copy
+
+Every push to `main` builds a copy without a server (`scripts/pages.mjs`, `.github/workflows/pages.yml`) and publishes it.
+In the copy the news articles are missing (they come from the dashboard), the Arabic pages use the English addresses, and search engines are told to skip it.
+The normal build (`npm run build`) is not affected.
+
 ## Admin Dashboard Integration
 
 The website content is managed through an **admin dashboard** backed by a **Wagtail CMS** REST API.

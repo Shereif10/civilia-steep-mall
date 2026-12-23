@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../../globals.css";
@@ -88,6 +88,9 @@ export const metadata: Metadata = {
   category: "real estate",
 };
 
+export const generateStaticParams = () =>
+  routing.locales.map((locale) => ({ locale }));
+
 export default async function LocaleLayout({
   children,
   params,
@@ -100,6 +103,8 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  setRequestLocale(locale);
 
   const messages = await getMessages();
   const isArabic = locale === "ar";

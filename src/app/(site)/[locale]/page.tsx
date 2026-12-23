@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -16,8 +17,12 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
+// news from the dashboard shows up within a minute, also after the dashboard was unreachable during a build
+export const revalidate = 60;
+
 export default async function Home({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale as "en" | "ar");
   const latestNews = await fetchNewsItems(locale);
 
   return (

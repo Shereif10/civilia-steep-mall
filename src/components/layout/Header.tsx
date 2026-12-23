@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { getPathname, usePathname } from "@/i18n/navigation";
+import Link from "@/components/shared/SiteLink";
+import { usePathname } from "@/i18n/navigation";
+import { steepPath } from "@/steep/lib/site";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -26,10 +27,7 @@ export function Header() {
   const pathname = usePathname();
   const t = useTranslations("nav");
   // plain <a>: the Steep Mall page has its own root layout, so it opens with a full page load
-  const steepMallHref = getPathname({
-    locale: useLocale(),
-    href: "/projects/steep-mall",
-  });
+  const steepMallHref = steepPath(useLocale() as "en" | "ar");
 
   useEffect(() => {
     const handleScroll = () => {

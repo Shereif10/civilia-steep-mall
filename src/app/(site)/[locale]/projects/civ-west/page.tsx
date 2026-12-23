@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { GsapProvider } from "@/components/motion/GsapProvider";
 import { CivWestStatsSection } from "@/components/projects/CivWestStatsSection";
@@ -83,7 +84,13 @@ export const metadata: Metadata = {
   category: "real estate",
 };
 
-export default function CivWestPage() {
+export default async function CivWestPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale as "en" | "ar");
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

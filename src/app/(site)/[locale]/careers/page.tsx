@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { GsapProvider } from "@/components/motion/GsapProvider";
 import { ReusableHeroSection } from "@/components/home/ReusableHeroSection";
@@ -78,7 +79,13 @@ export const metadata: Metadata = {
   category: "real estate",
 };
 
-export default function CareersPage() {
+export default async function CareersPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale as "en" | "ar");
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

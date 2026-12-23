@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { usePathname } from "@/i18n/navigation";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";

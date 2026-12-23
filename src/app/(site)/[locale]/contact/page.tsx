@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { ContactDetailsSection } from "@/components/contact/ContactDetailsSection";
 import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactIntro } from "@/components/contact/ContactIntro";
@@ -75,7 +76,13 @@ export const metadata: Metadata = {
   category: "real estate",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale as "en" | "ar");
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

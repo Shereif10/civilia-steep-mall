@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight } from "lucide-react";
 import { AnchorHTMLAttributes } from "react";
 

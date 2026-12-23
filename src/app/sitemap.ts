@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { fetchNewsItems } from "@/lib/api";
 
+export const dynamic = "force-static";
+
 const BASE_URL = "https://civilia-developments.com";
 
 const staticRoutes: {
