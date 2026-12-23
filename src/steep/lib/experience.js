@@ -101,9 +101,9 @@ const swell = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a)
 const mapAt = y => { const p = (y - LG) / vh; return [swell(p, -.3, 1.6), swell(p, 1.05, 2.25)]; };
 let mapG = null;
 function mapCam(y) {
-  const [d, f] = mapG || mapAt(y), g = .16 * d + .84 * f, nar = narrow();
-  const a = nar ? {z:1, x:HOME.x, y:.45} : {z:1.2, x:.3, y:.46}, b = nar ? {z:1.3, x:HOME.x, y:HOME.y + .05} : {z:1.7, x:HOME.x, y:HOME.y + .03};
-  return {z:lerp(a.z, b.z, g), x:lerp(a.x, b.x, g), y:lerp(a.y, b.y, g), t:g, p:(y - LG) / vh, f}; }
+  const [d, f] = mapG || mapAt(y), g = .16 * d, nar = narrow(); /* one size all the way: only a slight drift, no zoom on the mall */
+  const a = nar ? {z:1, x:HOME.x, y:.45} : {z:1.2, x:.3, y:.46}, b = nar ? {x:HOME.x, y:HOME.y + .05} : {x:HOME.x, y:HOME.y + .03};
+  return {z:a.z, x:lerp(a.x, b.x, g), y:lerp(a.y, b.y, g), t:g, p:(y - LG) / vh, f}; }
 function hourAt(y) {
   if (y <= HA[0][0]) return HA[0][1];
   for (let i = 1; i < HA.length; i++) if (y < HA[i][0]) { const [y0, h0] = HA[i - 1], [y1, h1] = HA[i]; return h0 + (h1 - h0) * (y - y0) / (y1 - y0); }
@@ -429,7 +429,7 @@ function headerBar() { if (smoother || ++barTick % 5) return; const hb = header.
   header.classList.toggle('over', under.some(e => { const b = e.getBoundingClientRect(); return b.height && b.top < hb && b.bottom > 6 && +getComputedStyle(e.closest('.in') || e.closest('.blk, .pg, .blk-in, .sub') || e).opacity > .05; })); }
 let ema = 16, lastNow = 0, coolQ = 0, sy = -1;
 /* how dark a picture goes behind its words */
-/* the map comes in clear, darkens while its words are up, then clears again as the camera comes down to the mall */
+/* the map comes in clear, darkens while its words are up, then clears again for the names of the places */
 const mapW = () => { const p = (sy - LG) / vh; return swell(p, .15, .7) * (1 - swell(p, 1.1, 1.65)); };
 const mapDim = () => lerp(.3, narrow() ? .86 : .8, mapW());
 const dim = i => S[i].id === 'location' ? mapDim() : TALL[i] && S[i].id !== 'contact' ? 0 : S[i].shade;
