@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { WEB3FORMS_KEY } from "@/lib/web3forms";
 
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -93,7 +94,7 @@ export function ContactDetailsSection() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          access_key: "a1190a07-0021-4148-900a-93a3224fae5b",
+          access_key: WEB3FORMS_KEY,
 
           name: data.name,
           email: data.email,

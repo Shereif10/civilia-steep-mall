@@ -71,7 +71,9 @@ const en = {
     types: [["shops", "Shops"], ["dining", "Restaurants and cafés"], ["clinics", "Medical clinics"], ["offices", "Administrative offices"]] as Two[],
     send: "Register interest",
     missing: "Please add your name and a mobile number.",
-    done: "Thank you, {name}. This demo form is not connected yet, so nothing was sent. The sales team is on 17703.",
+    sending: "Sending…",
+    done: "Thank you, {name}. We have your request, and the sales team will call you.",
+    failed: "Your request was not sent. Please try again, or call 17703.",
   },
   footer: ["The highest point ", "in El Sheikh Zayed"] as Two,
 };
@@ -145,7 +147,9 @@ const ar: Content = {
     types: [["shops", "محلات"], ["dining", "مطاعم وكافيهات"], ["clinics", "عيادات"], ["offices", "مكاتب"]],
     send: "سجّل اهتمامك",
     missing: "اكتب اسمك ورقم موبايلك الأول.",
-    done: "شكرًا يا {name}. الفورم لسه تجريبي ومفيش حاجة اتبعتت. كلمنا على 17703.",
+    sending: "بنبعت…",
+    done: "شكرًا يا {name}. طلبك وصلنا، وفريق المبيعات هيكلمك.",
+    failed: "الطلب ما اتبعتش. جرّب تاني أو كلمنا على 17703.",
   },
   footer: ["أعلى نقطة ", "في الشيخ زايد"],
 };
