@@ -162,7 +162,7 @@ export function LatestProjectSection({
                 fontSize: "clamp(48px, 8vw, 80px)",
               }}
             >
-              CIV West
+              CIV WEST
             </h2>
           </div>
         </>

@@ -24,7 +24,11 @@ jobs:
           for p in /en /ar /en/projects/steep-mall /en/projects/civ-west /en/about /en/careers /en/contact /en/news /steep/img/hero-sun-1280.webp; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$p"); echo "$c $p"; [ "$c" = 200 ] || exit 1
           done
-      - run: rm -rf .next/cache .next/trace .next/trace-build && zip -qry next-build.zip .next && (cd public && zip -qr ../steep-assets.zip steep) && ls -la *.zip
+      # one new folder: unpacking it on the host cannot write over the files in use
+      - run: |
+          rm -rf .next/cache .next/trace .next/trace-build
+          mkdir -p site-update && mv .next site-update/ && cp -r public/steep site-update/steep
+          zip -qr site-update.zip site-update && ls -la site-update.zip
       - uses: actions/upload-artifact@v4
         with:
           name: hosting

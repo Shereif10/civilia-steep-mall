@@ -9,7 +9,7 @@ export function PartnersSection() {
   const partners = [
     {
       name: "DJ",
-      logo: "/assets/dj4.png",
+      logo: "/assets/dj.png",
       width: 90,
       height: 90,
     },
