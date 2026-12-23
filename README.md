@@ -17,6 +17,15 @@ src/
   i18n/                # next-intl config and navigation helpers
 ```
 
+## Steep Mall page
+
+`/en/projects/steep-mall` and `/ar/المشاريع/steep-mall`, linked from the Projects dropdown.
+
+- Everything it needs is in `src/steep/` (words in `lib/content.ts`, styles in `steep.css`, motion in `lib/experience.js`) and `public/steep/`.
+- It has its own root layout (`src/app/(steep)`), so its styles never mix with the rest of the site (`src/app/(site)`). Links between the two are full page loads.
+- Its navbar and footer use the site's own words from `messages/`.
+- The request form does not send anywhere yet.
+
 ## Admin Dashboard Integration
 
 The website content is managed through an **admin dashboard** backed by a **Wagtail CMS** REST API.

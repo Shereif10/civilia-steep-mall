@@ -15,6 +15,7 @@ const staticRoutes: {
   { en: "/news",      ar: "/الأخبار",     priority: 0.8, changeFrequency: "weekly"  },
   { en: "/contact",   ar: "/تواصل-معنا",  priority: 0.7, changeFrequency: "monthly" },
   { en: "/projects/civ-west", ar: "/المشاريع/civ-west", priority: 0.9, changeFrequency: "monthly" },
+  { en: "/projects/steep-mall", ar: "/المشاريع/steep-mall", priority: 0.9, changeFrequency: "monthly" },
   { en: "/careers",   ar: "/الوظائف",     priority: 0.7, changeFrequency: "monthly" },
 ];
 

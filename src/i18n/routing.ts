@@ -29,6 +29,10 @@ export const routing = defineRouting({
       en: "/projects/civ-west",
       ar: "/المشاريع/civ-west",
     },
+    "/projects/steep-mall": {
+      en: "/projects/steep-mall",
+      ar: "/المشاريع/steep-mall",
+    },
     "/careers": {
       en: "/careers",
       ar: "/الوظائف",

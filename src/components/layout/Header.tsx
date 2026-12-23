@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../shared/LanguageSwitcher";
 
 const navItems = [
@@ -25,6 +25,11 @@ export function Header() {
 
   const pathname = usePathname();
   const t = useTranslations("nav");
+  // plain <a>: the Steep Mall page has its own root layout, so it opens with a full page load
+  const steepMallHref = getPathname({
+    locale: useLocale(),
+    href: "/projects/steep-mall",
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -183,6 +188,12 @@ export function Header() {
                     >
                       {t("civWest")}
                     </Link>
+                    <a
+                      href={steepMallHref}
+                      className="block px-5 py-3 text-sm font-medium text-civilia-ink transition hover:bg-civilia-cream hover:text-civilia-red"
+                    >
+                      {t("steepMall")}
+                    </a>
                   </div>
                 </div>
               );
@@ -260,31 +271,42 @@ export function Header() {
                 : pathname === item.href;
 
             return (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={closeMenu}
-                className={`border-b border-black/5 px-2 py-3 text-base sm:text-lg ${
-                  isActive ? "font-medium text-civilia-red" : "text-civilia-ink"
-                }`}
-              >
-                {t(item.key)}
-              </Link>
+              <Fragment key={item.key}>
+                <Link
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`border-b border-black/5 px-2 py-3 text-base sm:text-lg ${
+                    isActive ? "font-medium text-civilia-red" : "text-civilia-ink"
+                  }`}
+                >
+                  {t(item.key)}
+                </Link>
+
+                {item.key === "projects" && (
+                  <>
+                    <Link
+                      href="/projects/civ-west"
+                      onClick={closeMenu}
+                      className={`border-b border-black/5 py-3 pl-6 pr-2 text-sm sm:text-base ${
+                        pathname === "/projects/civ-west"
+                          ? "font-medium text-civilia-red"
+                          : "text-civilia-muted"
+                      }`}
+                    >
+                      ↳ {t("civWest")}
+                    </Link>
+
+                    <a
+                      href={steepMallHref}
+                      className="border-b border-black/5 py-3 pl-6 pr-2 text-sm text-civilia-muted sm:text-base"
+                    >
+                      ↳ {t("steepMall")}
+                    </a>
+                  </>
+                )}
+              </Fragment>
             );
           })}
-
-          {/* CIV.WEST sub-item */}
-          <Link
-            href="/projects/civ-west"
-            onClick={closeMenu}
-            className={`border-b border-black/5 py-3 pl-6 pr-2 text-sm sm:text-base ${
-              pathname === "/projects/civ-west"
-                ? "font-medium text-civilia-red"
-                : "text-civilia-muted"
-            }`}
-          >
-            ↳ {t("civWest")}
-          </Link>
 
           <Link
             href="/contact"
