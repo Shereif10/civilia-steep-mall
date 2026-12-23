@@ -33,10 +33,9 @@ const en = {
   /* t: name, s: short name for small screens, d: what it is */
   points: [
     { s: "Shops", t: "Shops at street level", d: "Glass shopfronts open straight to the street and the plaza." },
-    { s: "Copper frame", t: "The copper frame", d: "Tall copper fins carry the Steep name over the entrance. A landmark by day, lit by night." },
+    { s: "Clinics", t: "The clinics", d: "Clinics on the second floor, above the shops and cafés." },
     { s: "The plaza", t: "Up from the plaza", d: "Wide steps bring visitors straight from the street into the mall, past planted beds and shopfronts." },
     { s: "Offices", t: "The business floors", d: "Offices on the third and fourth floors, under planted roofs." },
-    { s: "Clinics", t: "The clinics", d: "Clinics on the second floor, above the shops and cafés." },
     { s: "F&B", t: "F&B", d: "Restaurants and cafés open onto the terrace, facing the sunset over the city." },
     { s: "City view", t: "Over the city", d: "Open terraces face the horizon, with El Sheikh Zayed spread out below." },
   ],
@@ -109,10 +108,9 @@ const ar: Content = {
   close: "اقفل",
   points: [
     { s: "المحلات", t: "محلات على الشارع", d: "واجهات إزاز مفتوحة على الشارع والساحة على طول." },
-    { s: "الواجهة النحاس", t: "الواجهة النحاس", d: "خطوط نحاس عالية شايلة اسم ستيب فوق المدخل. علامة تعرفه بيها بالنهار، ومنوّرة بالليل." },
+    { s: "العيادات", t: "العيادات", d: "عيادات في الدور التاني، فوق المحلات والكافيهات." },
     { s: "الساحة", t: "من الساحة لفوق", d: "سلالم واسعة بتاخدك من الشارع لجوه المول، وسط الزرع والمحلات." },
     { s: "المكاتب", t: "أدوار المكاتب", d: "مكاتب في الدور التالت والرابع، تحت أسطح مزروعة." },
-    { s: "العيادات", t: "العيادات", d: "عيادات في الدور التاني، فوق المحلات والكافيهات." },
     { s: "المطاعم", t: "المطاعم والكافيهات", d: "مطاعم وكافيهات مفتوحة على التراس، قدام الغروب والمدينة." },
     { s: "المنظر", t: "المدينة قدامك", d: "تراسات مفتوحة على الأفق، والشيخ زايد كلها تحتك." },
   ],

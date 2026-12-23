@@ -2,11 +2,10 @@
 
 /* the points on the building; ps: the side its name goes on a small screen, tx/ty: its place in the tall picture */
 export const POINTS = [
-  { x: 0.195, y: 0.62, img: "pt-shops", ps: "R" },
-  { x: 0.297, y: 0.413, img: "pt-frame", ps: "L" },
+  { x: 0.195, y: 0.665, img: "pt-shops", ps: "R" },
+  { x: 0.285, y: 0.567, img: "pt-clinics", ps: "R" },
   { x: 0.42, y: 0.67, img: "pt-atrium", ps: "R" },
   { x: 0.539, y: 0.306, img: "pt-office", ps: "L" },
-  { x: 0.553, y: 0.45, img: "pt-clinics", ps: "L" },
   { x: 0.627, y: 0.544, img: "pt-fnb", ps: "L" },
   { x: 0.789, y: 0.455, tx: 0.45, ty: 0.2, img: "pt-city", ps: "L" },
 ];
