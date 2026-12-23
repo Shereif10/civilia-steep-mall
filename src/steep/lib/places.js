@@ -3,7 +3,7 @@
 /* the points on the building; ps: the side its name goes on a small screen, tx/ty: its place in the tall picture */
 export const POINTS = [
   { x: 0.195, y: 0.665, img: "pt-shops", ps: "R" },
-  { x: 0.285, y: 0.51, img: "pt-clinics", ps: "R" },
+  { x: 0.355, y: 0.492, img: "pt-clinics", ps: "R" },
   { x: 0.42, y: 0.67, img: "pt-atrium", ps: "R" },
   { x: 0.539, y: 0.306, img: "pt-office", ps: "L" },
   { x: 0.627, y: 0.544, img: "pt-fnb", ps: "L" },
